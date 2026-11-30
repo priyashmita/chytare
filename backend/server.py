@@ -31,7 +31,7 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-JWT_SECRET = os.environ.get('JWT_SECRET', 'chytare_luxury_secret_2024_ultra_secure')
+JWT_SECRET = os.environ.get('JWT_SECRET', 'Chitrae_luxury_secret_2024_ultra_secure')
 JWT_ALGORITHM = "HS256"
 JWT_EXPIRATION_HOURS = 24
 
@@ -357,10 +357,10 @@ class HomePageSettings(BaseModel):
 class SiteSettings(BaseModel):
     model_config = ConfigDict(extra="ignore")
     id: str = "site_settings"
-    instagram_handle: str = "@chytarelifestyle"
+    instagram_handle: str = "@Chitraelifestyle"
     instagram_visible: bool = False
     whatsapp_number: str = "+91 9330117552"
-    contact_email: str = "enquiries@chytare.com"
+    contact_email: str = "enquiries@Chitrae.com"
     private_access_enabled: bool = False
     shipping_policy: str = ""
     returns_policy: str = ""
@@ -618,7 +618,7 @@ async def update_profile(data: UserUpdate, user: dict = Depends(get_current_user
 async def setup_2fa(user: dict = Depends(get_current_user)):
     secret = pyotp.random_base32()
     totp = pyotp.TOTP(secret)
-    provisioning_uri = totp.provisioning_uri(name=user["email"], issuer_name="Chytare Admin")
+    provisioning_uri = totp.provisioning_uri(name=user["email"], issuer_name="Chitrae Admin")
     qr = qrcode.QRCode(version=1, box_size=10, border=5)
     qr.add_data(provisioning_uri)
     qr.make(fit=True)
@@ -719,7 +719,7 @@ async def forgot_password(data: ForgotPasswordRequest):
     email_sent = False
     if RESEND_API_KEY:
         try:
-            await asyncio.to_thread(resend.Emails.send, {"from": SENDER_EMAIL, "to": [data.email], "subject": "Password Reset - Chytare Admin", "html": f'<div style="font-family:sans-serif;padding:40px;background:#FFFFF0;"><h1 style="color:#1B4D3E;">Password Reset</h1><p style="color:#1B4D3E;">Click below to reset your password. Expires in 1 hour.</p><a href="{reset_url}" style="display:inline-block;padding:12px 24px;background:#1B4D3E;color:#FFFFF0;text-decoration:none;">Reset Password</a></div>'})
+            await asyncio.to_thread(resend.Emails.send, {"from": SENDER_EMAIL, "to": [data.email], "subject": "Password Reset - Chitrae Admin", "html": f'<div style="font-family:sans-serif;padding:40px;background:#FFFFF0;"><h1 style="color:#1B4D3E;">Password Reset</h1><p style="color:#1B4D3E;">Click below to reset your password. Expires in 1 hour.</p><a href="{reset_url}" style="display:inline-block;padding:12px 24px;background:#1B4D3E;color:#FFFFF0;text-decoration:none;">Reset Password</a></div>'})
             email_sent = True
         except Exception as e:
             logger.error(f"Failed to send reset email: {str(e)}")
@@ -1144,10 +1144,10 @@ Rules:
 - Mention fabric, colour, and key design element
 - Luxury fashion tone
 - No filler words
-- End with "Chytare limited edition"
+- End with "Chitrae limited edition"
 - Return ONLY the ALT text, nothing else
 
-Example: "Ivory Tussar silk saree with black fish embroidery inspired by Bengal folk art, Chytare limited edition"
+Example: "Ivory Tussar silk saree with black fish embroidery inspired by Bengal folk art, Chitrae limited edition"
 """
 
 async def generate_alt_for_product(product: dict, image_type: str) -> str:
@@ -1317,7 +1317,7 @@ def build_content_prompt(
     "whatsapp": {"short": "...", "descriptive": "..."}
   }'''
 
-    return f"""You are an internal AI processing engine inside a product admin system for Chytare — a luxury Indian handcraft fashion brand.
+    return f"""You are an internal AI processing engine inside a product admin system for Chitrae — a luxury Indian handcraft fashion brand.
 
 DO NOT ask for input. DO NOT explain. DO NOT output anything except the JSON object below.
 
@@ -1403,7 +1403,7 @@ disclaimer: {_fs(form, "disclaimer", "e.g. Slight variations in colour are natur
 care_instructions: {_fs(form, "care_instructions", "dry clean, storage, sunlight, folding instructions")}
 delivery_info: {_fs(form, "delivery_info", "dispatch timeline, packaging, shipping notes")}
 
-seo_title: {_fs(form, "seo_title", "under 60 chars — follow TITLE RULE, append brand name Chytare")}
+seo_title: {_fs(form, "seo_title", "under 60 chars — follow TITLE RULE, append brand name Chitrae")}
 seo_description: {_fs(form, "seo_description", "under 160 chars — first sentence of description adapted for search")}
 
 ---
@@ -1713,7 +1713,7 @@ async def send_enquiry_emails(enquiry: dict, product_name: str = None):
     try:
         admin_html = f"""
         <div style="font-family:'Manrope',sans-serif;max-width:600px;margin:0 auto;padding:40px;background:#FFFFF0;">
-            <h1 style="color:#1B4D3E;font-family:'Playfair Display',serif;font-size:28px;">Chytare</h1>
+            <h1 style="color:#1B4D3E;font-family:'Playfair Display',serif;font-size:28px;">Chitrae</h1>
             <h2 style="color:#1B4D3E;font-family:'Playfair Display',serif;">New Enquiry Received</h2>
             <p style="color:#1B4D3E;"><strong>Name:</strong> {enquiry['name']}</p>
             <p style="color:#1B4D3E;"><strong>Email:</strong> {enquiry['email']}</p>
@@ -1725,17 +1725,17 @@ async def send_enquiry_emails(enquiry: dict, product_name: str = None):
             <p style="color:#1B4D3E;"><strong>Message:</strong></p>
             <p style="color:#1B4D3E;background:#fff;padding:20px;border-left:3px solid #DACBA0;">{enquiry['message']}</p>
         </div>"""
-        await asyncio.to_thread(resend.Emails.send, {"from": SENDER_EMAIL, "to": [os.environ.get('ADMIN_EMAIL', 'chytarelifestyle@gmail.com')], "subject": f"New Enquiry from {enquiry['name']} - Chytare", "html": admin_html})
+        await asyncio.to_thread(resend.Emails.send, {"from": SENDER_EMAIL, "to": [os.environ.get('ADMIN_EMAIL', 'Chitraelifestyle@gmail.com')], "subject": f"New Enquiry from {enquiry['name']} - Chitrae", "html": admin_html})
         customer_html = f"""
         <div style="font-family:'Manrope',sans-serif;max-width:600px;margin:0 auto;padding:40px;background:#FFFFF0;">
-            <h1 style="color:#1B4D3E;font-family:'Playfair Display',serif;font-size:28px;">Chytare</h1>
+            <h1 style="color:#1B4D3E;font-family:'Playfair Display',serif;font-size:28px;">Chitrae</h1>
             <h2 style="color:#1B4D3E;font-family:'Playfair Display',serif;">Thank You for Your Enquiry</h2>
             <p style="color:#1B4D3E;line-height:1.8;">Dear {enquiry['name']},</p>
             <p style="color:#1B4D3E;line-height:1.8;">We have received your enquiry{f" regarding <em>{product_name}</em>" if product_name else ""} and our concierge team will be in touch with you shortly.</p>
-            <p style="color:#1B4D3E;line-height:1.8;">With warmth,<br/>The Chytare Team</p>
+            <p style="color:#1B4D3E;line-height:1.8;">With warmth,<br/>The Chitrae Team</p>
             <p style="color:#DACBA0;font-style:italic;font-family:'Playfair Display',serif;">Your Life | Your Canvas</p>
         </div>"""
-        await asyncio.to_thread(resend.Emails.send, {"from": SENDER_EMAIL, "to": [enquiry['email']], "subject": "Your Enquiry — Chytare", "html": customer_html})
+        await asyncio.to_thread(resend.Emails.send, {"from": SENDER_EMAIL, "to": [enquiry['email']], "subject": "Your Enquiry — Chitrae", "html": customer_html})
     except Exception as e:
         logger.error(f"Failed to send enquiry emails: {str(e)}")
 
@@ -1875,7 +1875,7 @@ async def upload_media(file: UploadFile = File(...), user: dict = Depends(requir
     logger.info(f"Cloudinary check -> name={bool(CLOUDINARY_CLOUD_NAME)}, key={bool(CLOUDINARY_API_KEY)}, secret={bool(CLOUDINARY_API_SECRET)}")
     if CLOUDINARY_CLOUD_NAME and CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET:
         try:
-            result = await asyncio.to_thread(cloudinary.uploader.upload, content, public_id=f"chytare/{file_id}", resource_type=resource_type, folder="chytare", overwrite=True)
+            result = await asyncio.to_thread(cloudinary.uploader.upload, content, public_id=f"Chitrae/{file_id}", resource_type=resource_type, folder="Chitrae", overwrite=True)
             return {"id": file_id, "filename": file.filename, "url": result["secure_url"], "type": resource_type, "public_id": result["public_id"]}
         except Exception as e:
             logger.error(f"Cloudinary upload failed: {e}")
@@ -2170,7 +2170,7 @@ async def get_activity_logs(
 
 @api_router.get("/")
 async def root():
-    return {"message": "Chytare API", "version": "1.0.0"}
+    return {"message": "Chitrae API", "version": "1.0.0"}
 
 @api_router.get("/health")
 async def health():
